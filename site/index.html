@@ -283,7 +283,7 @@ const KEY='second-brain-v1';let data;try{data=JSON.parse(localStorage.getItem(KE
 const SUPABASE_URL='https://cifzgkgxqmrfhpwoylhz.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_3_KG6TMqBMtjYr8n4P0Bxg_uR9_ieVT';
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-let currentUser=null,authMode='signin',syncInProgress=false,authReady=false;
+let currentUser=null,authMode='signin',syncInProgress=false,authReady=false,syncRequested=false,syncRetryAttempt=0,syncRetryTimer=null;
 
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const kindName={quote:'Citação',reflection:'Reflexão',idea:'Ideia',summary:'Resumo',question:'Pergunta'},statusName={reading:'Lendo',want_to_read:'Quero ler',completed:'Concluído',paused:'Pausado'};
@@ -298,7 +298,7 @@ async function authenticate(e){e.preventDefault();const email=$('#authEmail').va
 function authError(err){const m=String(err?.message||'');if(/Invalid login credentials/i.test(m))return'E-mail ou senha incorretos.';if(/already registered/i.test(m))return'Este e-mail já tem uma conta. Tente entrar.';if(/Password should be/i.test(m))return'A senha não atende aos requisitos mínimos.';return m||'Não foi possível concluir. Tente novamente.'}
 function timestampOf(x){const v=x?.updatedAt||x?.createdAt||x?.updated_at||x?.created_at||0;const n=Date.parse(v);return Number.isFinite(n)?n:0}
 function mergeById(localRows,remoteRows,toLocal){const map=new Map();for(const row of remoteRows||[]){const item=toLocal(row);map.set(item.id,item)}for(const item of localRows||[]){const old=map.get(item.id);if(!old||timestampOf(item)>timestampOf(old))map.set(item.id,item)}return Array.from(map.values())}
-async function syncCloud(){if(!currentUser||syncInProgress)return;syncInProgress=true;syncLabel('Sincronizando...','pending');$('#syncButton').disabled=true;try{
+async function syncCloud(){if(!currentUser)return;if(syncInProgress){syncRequested=true;return;}if(syncRetryTimer){clearTimeout(syncRetryTimer);syncRetryTimer=null;}syncInProgress=true;syncLabel('Sincronizando...','pending');$('#syncButton').disabled=true;try{
   const tables=['books','notes','journals','concepts','connections','sources'];
   const fetched=await Promise.all(tables.map(name=>sb.from(name).select('*').eq('user_id',currentUser.id)));
   const remote={};for(let i=0;i<tables.length;i++){if(fetched[i].error)throw fetched[i].error;remote[tables[i]]=fetched[i].data||[];}
@@ -328,10 +328,10 @@ async function syncCloud(){if(!currentUser||syncInProgress)return;syncInProgress
   data.journals=mergeById(journals,remoteByTable.journals,r=>({id:r.id,entryDate:r.entry_date,title:r.title||'',content:r.content,mood:r.mood||'',createdAt:r.created_at,updatedAt:r.updated_at}));
   data.connections=mergeById(connections,remoteByTable.connections,r=>({id:r.id,fromNoteId:r.from_note_id,toNoteId:r.to_note_id,relationship:r.relationship||'related',explanation:r.explanation||'',createdBy:r.created_by||'user',confidence:r.confidence,createdAt:r.created_at,updatedAt:r.updated_at}));
   data.sources=mergeById(sources,remoteByTable.sources,r=>({id:r.id,noteId:r.note_id,sourceType:r.source_type,label:r.label||'',storagePath:r.storage_path||'',externalUrl:r.external_url||'',metadata:r.metadata||{},createdAt:r.created_at}));
-  localStorage.setItem(KEY,JSON.stringify(data));render();syncLabel('Sincronizado','');notify('Livros, ideias, diário, conexões e anexos sincronizados.');
-}catch(err){syncLabel('Falha na sincronização','offline');notify('Não foi possível sincronizar: '+authError(err));console.error('Supabase sync:',err);}finally{syncInProgress=false;$('#syncButton').disabled=false;}}
+  localStorage.setItem(KEY,JSON.stringify(data));render();syncRetryAttempt=0;if(syncRetryTimer){clearTimeout(syncRetryTimer);syncRetryTimer=null;}syncLabel('Sincronizado','');notify('Livros, ideias, diário, conexões e anexos sincronizados.');
+}catch(err){syncLabel('Falha na sincronização','offline');notify('Não foi possível sincronizar: '+authError(err));console.error('Supabase sync:',err);if(currentUser&&syncRetryAttempt<3&&!syncRetryTimer){syncRetryAttempt++;const delay=Math.min(1000*Math.pow(2,syncRetryAttempt-1),8000);syncRetryTimer=setTimeout(()=>{syncRetryTimer=null;if(currentUser)syncCloud();else syncRetryAttempt=0;},delay);}}finally{syncInProgress=false;$('#syncButton').disabled=false;if(syncRequested){syncRequested=false;setTimeout(()=>syncCloud(),0);}}}
 async function initializeAuth(){try{const {data:sessionData,error}=await sb.auth.getSession();if(error)throw error;if(sessionData.session?.user){currentUser=sessionData.session.user;$('#authButton').textContent='Conta';$('#syncButton').style.display='inline-flex';await syncCloud();}else{syncLabel('Somente neste dispositivo','offline');}}catch(err){syncLabel('Sincronização indisponível','offline');console.error(err);}authReady=true;}
-sb.auth.onAuthStateChange((event,session)=>{if(!authReady)return;const user=session?.user||null;if(user?.id!==currentUser?.id){currentUser=user;if(user){$('#authButton').textContent='Conta';$('#syncButton').style.display='inline-flex';setTimeout(()=>syncCloud(),0);}else{$('#authButton').textContent='Entrar';$('#syncButton').style.display='none';syncLabel('Somente neste dispositivo','offline');}}});
+sb.auth.onAuthStateChange((event,session)=>{if(!authReady)return;const user=session?.user||null;if(user?.id!==currentUser?.id){currentUser=user;if(user){$('#authButton').textContent='Conta';$('#syncButton').style.display='inline-flex';setTimeout(()=>syncCloud(),0);}else{if(syncRetryTimer){clearTimeout(syncRetryTimer);syncRetryTimer=null;}syncRetryAttempt=0;syncRequested=false;$('#authButton').textContent='Entrar';$('#syncButton').style.display='none';syncLabel('Somente neste dispositivo','offline');}}});
 
 const ATTACHMENT_BUCKET='second-brain-private',MAX_ATTACHMENT_SIZE=10*1024*1024,ALLOWED_ATTACHMENT_TYPES=['application/pdf','image/jpeg','image/png','image/webp'];
 function formatBytes(bytes){if(!bytes)return 'Arquivo';const units=['B','KB','MB'];let n=bytes,i=0;while(n>=1024&&i<2){n/=1024;i++;}return n.toFixed(i?1:0)+' '+units[i];}
