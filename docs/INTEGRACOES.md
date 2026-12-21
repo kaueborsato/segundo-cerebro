@@ -31,6 +31,13 @@
 - `sources`: referências, imagens, URLs e anexos de origem.
 - `journals`: entradas de diário.
 
+## Open Library
+- Função: pesquisar livros por título, autor ou ISBN e recuperar metadados bibliográficos e capas.
+- Integração: API pública `https://openlibrary.org/search.json` e Covers API.
+- Estado: pesquisa implementada no cadastro de livros; seleção preenche título, autor, editora, ano, ISBN, identificador Open Library e capa quando disponíveis.
+- Custo: sem chave de API e sem assinatura. Requer conexão com a internet e está sujeita às políticas de uso e disponibilidade do serviço.
+- Atribuição: a interface identifica a Open Library como fonte e inclui link para o registro do livro.
+
 ## ChatGPT
 - Função: analisar exportações do usuário, sugerir conceitos e conexões, e devolver dados estruturados para importação.
 - Estado: fluxo manual por JSON. Não há integração automática com a API da OpenAI e não há custo de API.
