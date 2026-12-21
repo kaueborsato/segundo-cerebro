@@ -363,14 +363,12 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);background:va
   --glass-fill:rgba(255,254,250,.68);
   --glass-fill-strong:rgba(255,254,250,.82);
   --glass-rim:rgba(255,255,255,.72);
-  --glass-shadow:0 10px 30px rgba(28,32,24,.10),inset 0 1px 0 rgba(255,255,255,.74),inset 0 -1px 0 rgba(40,43,34,.06);
   --glass-control-shadow:0 3px 12px rgba(28,32,24,.10),inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(40,43,34,.07);
   --glass-motion:cubic-bezier(.22,1,.36,1);
 }
 @media(prefers-color-scheme:dark){:root{
   --glass-fill:rgba(34,38,31,.72);--glass-fill-strong:rgba(34,38,31,.86);
   --glass-rim:rgba(255,255,255,.16);
-  --glass-shadow:0 12px 34px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.17),inset 0 -1px 0 rgba(0,0,0,.22);
   --glass-control-shadow:0 4px 14px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(0,0,0,.24);
 }}
 [data-glass="toolbar"],[data-glass="navigation"]{
@@ -449,6 +447,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);background:va
     -webkit-backdrop-filter:none;backdrop-filter:none;background:var(--surface);border:1px solid var(--line);box-shadow:none;
   }
   .editorial-bottom-nav .glass-lens{background:var(--accent-soft);border-color:var(--line);box-shadow:none}
+  .auth-modal{-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 @media(prefers-reduced-motion:reduce){
   .editorial-bottom-nav .glass-lens{transition:none}
@@ -458,6 +457,8 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);background:va
   [data-glass="toolbar"],[data-glass="navigation"],.editorial-bottom-nav[data-glass="tabbar"]{background:var(--surface)}
   [data-glass="toolbar-control"],[data-glass="toolbar-action"],[data-glass="compose"],[data-glass="dialog"],[data-glass="toast"]{background:var(--surface)}
 }
+
+@media(max-width:760px){#quickCapture{display:none}}
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
 </head>
 <body><div class="app">
