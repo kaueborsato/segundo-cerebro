@@ -5,14 +5,15 @@ Aplicativo pessoal de conhecimento, com política de custo obrigatório de R$ 0,
 ## Estado publicado
 - MVP web: https://segundo-cerebro-ed1.pages.dev
 - Frontend atual em `site/index.html`, com cadastro de livros, pesquisa bibliográfica Open Library, preenchimento automático de metadados, captura de notas, conceitos, busca e backup JSON.
-- Persistência atual: armazenamento local do navegador.
-- Interface renovada com navegação adaptativa, tipografia do sistema, suporte a tema claro/escuro, foco por teclado e respeito a movimento reduzido.
-- Deployment da renovação concluído com status `success` em 21/12/2026.
+- Supabase Auth e sincronização de livros/anotações adicionados ao frontend. O armazenamento local continua ativo como base offline.
+- Interface com navegação adaptativa, tipografia do sistema, tema claro/escuro, foco por teclado, respeito a movimento reduzido e transições mais fluidas.
+- Deployment da integração Supabase concluído com status `success` em 21/12/2026.
 
 ## Arquitetura e integrações
 - GitHub: repositório privado e histórico do código.
 - Cloudflare Pages Free: hospedagem web.
-- Supabase Free (São Paulo): PostgreSQL preparado para sincronização futura.
+- Supabase Free (São Paulo): autenticação, PostgreSQL e sincronização.
+- Open Library: pesquisa de livros e capas.
 - ChatGPT: análise manual por exportação/importação JSON, sem API paga.
 
 ## Estrutura
@@ -31,7 +32,7 @@ npm run dev
 ```
 
 ## Persistência e privacidade
-O MVP publicado salva dados no navegador e permite exportar/importar backup JSON. Ainda não sincroniza entre dispositivos. O projeto Supabase está provisionado com oito tabelas e RLS habilitado; autenticação e sincronização do frontend são a próxima etapa.
+O MVP mantém uma cópia local no navegador e permite exportar/importar backup JSON. Ao entrar com uma conta Supabase, livros e anotações são combinados e sincronizados com o banco; alterações feitas enquanto conectado são enviadas automaticamente. O projeto usa uma chave publishable no frontend e políticas RLS que limitam cada usuário aos próprios registros. Nunca colocar a chave service_role no navegador. A configuração de URL de confirmação de e-mail ainda precisa ser validada no painel do Supabase para o domínio publicado.
 
 ## Publicação
 O projeto Cloudflare atual foi criado como Direct Upload. A tentativa de conectar o GitHub por Git Integration retornou erro interno da instalação Git do Cloudflare. Portanto, commits no GitHub não são publicados automaticamente neste momento.
