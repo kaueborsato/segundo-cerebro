@@ -104,7 +104,7 @@ let currentUser=null,authMode='signin',syncInProgress=false,authReady=false;
 
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const kindName={quote:'Citação',reflection:'Reflexão',idea:'Ideia',summary:'Resumo'},statusName={reading:'Lendo',want_to_read:'Quero ler',completed:'Concluído',paused:'Pausado'};
-const save=()=>{localStorage.setItem(KEY,JSON.stringify(data));render()};
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(data));render();if(currentUser)setTimeout(()=>syncCloud(),0)};
 function notify(s){const t=$('#toast');t.innerHTML='<div class="notice">'+esc(s)+'</div>';clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.innerHTML='',2800)}
 
 function syncLabel(text,state){const el=$('#syncStatus');if(!el)return;el.textContent=text;el.className='sync-pill '+(state||'offline')}
