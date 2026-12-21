@@ -1,17 +1,17 @@
 # Design system — Segundo Cérebro
 
 ## Direction
-An editorial, calm, native-feeling knowledge workspace. Apple-inspired web UI, not a pixel copy of iOS. Preserve the current warm neutral brand character while adopting platform-aware layout and interactions.
+Apple + editorial: a calm personal knowledge library with warm paper surfaces, olive semantic actions, system typography for controls and restrained serif display typography for reading. Apple-inspired web UI, not a pixel copy of iOS. The runtime CSS variables in `site/index.html` remain canonical; root `DESIGN.md` documents the approved values.
 
 ## Navigation
-- Wide screens: compact persistent sidebar for Início, Capturar, Livros, Ideias, Mapa and Ajustes.
-- Small screens: persistent bottom tab bar for primary destinations; capture remains an action reachable from the toolbar/floating compose control, not a tab.
+- Wide screens: compact persistent sidebar for Início, Livros, Ideias, Diário and Mapa; Capturar is a separate primary action.
+- Small screens: five-destination bottom tab bar (Início, Livros, Ideias, Diário, Mapa); capture remains a separate toolbar/floating compose action, never a tab.
 - Keep current destination and search context visible.
 
 ## Visual language
-- System font stack, semantic tokens, subtle surfaces and separators.
+- System font stack for controls/body, Georgia display face for editorial headings, semantic olive/ivory tokens, subtle surfaces and separators.
 - Use brand accent sparingly; content and typography carry hierarchy.
-- Rounded rectangles with consistent radii; avoid excessive nested cards and heavy shadows.
+- Warm paper/ivory surfaces, olive action color, consistent 14–18px radii; avoid excessive nested cards and heavy shadows.
 - Light and dark appearances; support system preference.
 - Motion is restrained and disabled when reduced motion is requested.
 
