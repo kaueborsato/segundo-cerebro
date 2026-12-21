@@ -36,12 +36,13 @@
 - `sources`: referências, imagens, URLs e anexos de origem.
 - `journals`: entradas de diário.
 
-## Open Library
-- Função: pesquisar livros por título, autor ou ISBN e recuperar metadados bibliográficos e capas.
-- Integração: API pública `https://openlibrary.org/search.json` e Covers API.
-- Estado: pesquisa implementada no cadastro de livros; seleção preenche título, autor, editora, ano, ISBN, identificador Open Library e capa quando disponíveis.
-- Custo: sem chave de API e sem assinatura. Requer conexão com a internet e está sujeita às políticas de uso e disponibilidade do serviço.
-- Atribuição: a interface identifica a Open Library como fonte e inclui link para o registro do livro.
+## Catálogos de livros: Open Library + Google Books
+- Open Library: API pública `https://openlibrary.org/search.json` e Covers API; não exige chave nesta implementação.
+- Google Books: API `https://www.googleapis.com/books/v1/volumes`; adicionada como segunda fonte de pesquisa, com metadados, ISBN, capa e link para o registro.
+- Busca: consulta as duas fontes em paralelo, combina os resultados e tenta remover duplicatas por ISBN ou título/autor.
+- Configuração Google Books: exige uma chave de API do Google Cloud com a Books API habilitada. A chave pode ser informada na seção opcional de configuração da tela Livros e fica salva somente no armazenamento local do navegador. Restringir a chave por HTTP referrer ao domínio do aplicativo.
+- Custo: o Google Cloud disponibiliza cotas conforme o projeto e a API; não assumir uso ilimitado nem criar cobrança. Conferir quotas e faturamento no console antes de habilitar.
+- Limitações: resultados e capas variam conforme cobertura dos catálogos, idioma e edição; manter cadastro manual como alternativa.
 
 ## ChatGPT
 - Função: analisar exportações do usuário, sugerir conceitos e conexões, e devolver dados estruturados para importação.
