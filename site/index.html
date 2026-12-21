@@ -22,21 +22,123 @@
 @media(max-width:760px){:root{--sidebar:0px}.sidebar{display:none}.main{margin-left:0}.topbar{height:58px;padding:0 17px}.mobile-brand{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:700;letter-spacing:.06em}.mobile-brand .brand-mark{width:29px;height:29px;font-size:15px;border-radius:9px}.crumb{display:none}.content{padding:32px 17px calc(100px + env(safe-area-inset-bottom))}.hero-row{align-items:flex-start;flex-direction:column}.hero-row .primary{width:100%}.stats{gap:8px;margin:24px 0 28px}.stat{padding:13px}.stat strong{font-size:22px}.stat span{font-size:10px}.surface{padding:18px}.quick-grid{gap:8px}.quick{min-height:96px;padding:13px}.form-grid{grid-template-columns:1fr}.backup-row{align-items:flex-start;flex-direction:column}.backup-row .form-actions{width:100%}.backup-row button,.backup-row label{flex:1}.bottom-nav{position:fixed;z-index:10;inset:auto 0 0;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-top:1px solid var(--line);padding:7px 8px calc(7px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr)}.bottom-nav button{border:0;background:transparent;color:var(--muted);border-radius:10px;min-height:49px;font-size:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.bottom-nav button span:first-child{font-size:18px;line-height:1.2}.bottom-nav button.active{color:var(--accent);font-weight:650}.notice{bottom:calc(78px + env(safe-area-inset-bottom));right:12px}}
 @media(min-width:761px){.bottom-nav{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
-</style></head>
+
+/* Fluid interaction layer */
+:root{--ease-out:cubic-bezier(.22,1,.36,1);--ease-soft:cubic-bezier(.2,.75,.25,1)}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{overscroll-behavior-y:none}
+button,a,.surface,.stat,.quick,.book-row,.book-result,.concept,.icon-btn,input,textarea,select{transition:background-color .24s var(--ease-soft),border-color .24s var(--ease-soft),color .24s var(--ease-soft),box-shadow .3s var(--ease-out),transform .3s var(--ease-out),opacity .24s var(--ease-soft)}
+.content{animation:content-enter .42s var(--ease-out) both}
+@keyframes content-enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.surface{border-radius:20px;box-shadow:0 2px 12px rgba(0,0,0,.025),0 12px 38px rgba(0,0,0,.025)}
+.quick,.book-row,.book-result,.concept,.stat{border-radius:16px}
+.quick:hover,.book-row:hover,.book-result:hover,.concept:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,0,0,.055)}
+input,textarea,select{border-radius:13px;transition:background-color .22s,border-color .22s,box-shadow .22s,transform .22s}
+input:focus,textarea:focus,select:focus{background:var(--surface);border-color:color-mix(in srgb,var(--accent) 58%,var(--line));box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 12%,transparent);outline:0}
+.primary{border-radius:13px;transition:transform .25s var(--ease-out),opacity .2s,box-shadow .25s}
+.primary:hover{transform:translateY(-1px);box-shadow:0 7px 18px rgba(0,0,0,.12)}
+.primary:active,.secondary:active,.icon-btn:active,.quick:active{transform:scale(.975)}
+.nav button,.bottom-nav button{transition:background .25s var(--ease-soft),color .25s,transform .25s var(--ease-out)}
+.nav button:hover{transform:translateX(2px)}
+.book-result img,.book-cover,.selected-book img{border-radius:7px;box-shadow:0 3px 9px rgba(0,0,0,.12)}
+.note{transition:padding .25s var(--ease-soft)}
+.auth-modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(10,10,12,.38);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.auth-modal.open{display:flex;animation:auth-fade .22s ease both}
+.auth-card{width:min(100%,430px);background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:24px;padding:25px;box-shadow:0 24px 80px rgba(0,0,0,.2);animation:auth-rise .32s var(--ease-out) both}
+.auth-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:18px}
+.auth-head h2{margin:0 0 6px;font-size:22px}
+.auth-head p,.auth-hint{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+.auth-close{border:0;background:var(--surface-2);color:var(--text);width:34px;height:34px;border-radius:50%;font-size:19px}
+.auth-card .field{margin-bottom:13px}
+.auth-card .primary{width:100%;margin-top:4px}
+.auth-secondary{display:flex;justify-content:center;gap:5px;margin-top:15px;color:var(--muted);font-size:12px}
+.auth-secondary button{border:0;background:none;color:var(--accent);font-weight:650;padding:0}
+.auth-state{padding:14px;border-radius:14px;background:var(--surface-2);margin:12px 0 16px;font-size:13px;overflow-wrap:anywhere}
+.auth-actions{display:grid;gap:9px}
+.sync-pill{display:inline-flex;align-items:center;gap:7px;color:var(--muted);font-size:11px;padding:7px 10px;border:1px solid var(--line);border-radius:30px;background:var(--surface)}
+.sync-pill:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green)}
+.sync-pill.pending:before{background:#c18a36}
+.sync-pill.offline:before{background:var(--muted)}
+@keyframes auth-fade{from{opacity:0}to{opacity:1}}
+@keyframes auth-rise{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:760px){.auth-card{border-radius:22px;padding:22px}.surface{border-radius:18px}}
+@media(prefers-reduced-motion:reduce){.content,.auth-modal.open,.auth-card{animation:none!important}.quick:hover,.book-row:hover,.book-result:hover,.concept:hover,.nav button:hover{transform:none}}
+
+</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
+</head>
 <body><div class="app">
 <aside class="sidebar"><div class="brand"><div class="brand-mark">✳</div><div><b>SEGUNDO CÉREBRO</b><small>Seu universo de ideias</small></div></div><div class="nav-label">Biblioteca</div><nav class="nav" id="sideNav">
 <button data-tab="home" class="active"><span class="nav-icon">⌂</span>Início</button><button data-tab="capture"><span class="nav-icon">＋</span>Capturar</button><button data-tab="books"><span class="nav-icon">▤</span>Livros</button><button data-tab="ideas"><span class="nav-icon">≡</span>Ideias</button><button data-tab="map"><span class="nav-icon">◎</span>Mapa de conceitos</button></nav>
-<div class="side-bottom"><span class="privacy-dot"></span>Dados armazenados neste dispositivo<br><span style="display:block;margin:8px 0 0 14px">Seus dados são seus.</span></div></aside>
-<div class="main"><header class="topbar"><div class="mobile-brand"><span class="brand-mark">✳</span>SEGUNDO CÉREBRO</div><div class="crumb" id="crumb">Seu espaço pessoal</div><div class="top-actions"><button class="icon-btn" id="searchFocus" aria-label="Buscar anotações" title="Buscar">⌕</button><button class="icon-btn" id="exportTop" aria-label="Exportar backup" title="Exportar backup">↧</button></div></header>
+<div class="side-bottom"><span class="privacy-dot"></span>Dados locais com sincronização opcional<br><span style="display:block;margin:8px 0 0 14px">Seus dados são seus.</span></div></aside>
+<div class="main"><header class="topbar"><div class="mobile-brand"><span class="brand-mark">✳</span>SEGUNDO CÉREBRO</div><div class="crumb" id="crumb">Seu espaço pessoal</div><div class="top-actions"><span class="sync-pill offline" id="syncStatus">Somente neste dispositivo</span><button class="icon-btn" id="authButton" title="Conta e sincronização">Entrar</button><button class="icon-btn" id="syncButton" title="Sincronizar agora" style="display:none">↻</button><button class="icon-btn" id="searchFocus" aria-label="Buscar anotações" title="Buscar">⌕</button><button class="icon-btn" id="exportTop" aria-label="Exportar backup" title="Exportar backup">↧</button></div></header>
 <main class="content" id="view" tabindex="-1"></main></div>
 <nav class="bottom-nav" id="bottomNav" aria-label="Navegação principal"><button data-tab="home" class="active"><span>⌂</span>Início</button><button data-tab="books"><span>▤</span>Livros</button><button data-tab="ideas"><span>≡</span>Ideias</button><button data-tab="map"><span>◎</span>Mapa</button><button data-tab="capture"><span>＋</span>Capturar</button></nav>
-</div><div id="toast" role="status" aria-live="polite"></div>
+</div>
+<div class="auth-modal" id="authModal" aria-hidden="true">
+  <section class="auth-card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="auth-head"><div><h2 id="authTitle">Seu espaço, em todos os dispositivos.</h2><p id="authSubtitle">Entre para manter seus livros e ideias sincronizados.</p></div><button class="auth-close" id="authClose" type="button" aria-label="Fechar">×</button></div>
+    <div id="authSignedOut">
+      <form id="authForm">
+        <label class="field"><span>E-mail</span><input id="authEmail" type="email" autocomplete="email" required placeholder="voce@email.com"></label>
+        <label class="field"><span>Senha</span><input id="authPassword" type="password" autocomplete="current-password" minlength="6" required placeholder="Mínimo de 6 caracteres"></label>
+        <button class="primary" id="authSubmit" type="submit">Entrar</button>
+      </form>
+      <div class="auth-secondary"><span id="authSwitchText">Ainda não tem conta?</span><button id="authSwitch" type="button">Criar conta</button></div>
+      <p class="auth-hint" style="margin-top:15px">Seus dados locais continuam neste aparelho. A primeira sincronização combina os dados locais com os dados da sua conta, sem apagar registros.</p>
+    </div>
+    <div id="authSignedIn" hidden>
+      <div class="auth-state"><strong id="authUserEmail"></strong><br><span id="authSyncMessage">Conta conectada.</span></div>
+      <div class="auth-actions"><button class="primary" id="authSyncNow" type="button">Sincronizar agora</button><button class="secondary" id="authSignOut" type="button">Sair da conta</button></div>
+    </div>
+    <p class="auth-hint" id="authMessage" role="status" aria-live="polite" style="margin-top:13px"></p>
+  </section>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
 <script>
 const KEY='second-brain-v1';let data;try{data=JSON.parse(localStorage.getItem(KEY)||'{"books":[],"notes":[],"connections":[]}')}catch{data={books:[],notes:[],connections:[]}}let tab='home';let toastTimer;
+
+const SUPABASE_URL='https://cifzgkgxqmrfhpwoylhz.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_3_KG6TMqBMtjYr8n4P0Bxg_uR9_ieVT';
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+let currentUser=null,authMode='signin',syncInProgress=false,authReady=false;
+
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const kindName={quote:'Citação',reflection:'Reflexão',idea:'Ideia',summary:'Resumo'},statusName={reading:'Lendo',want_to_read:'Quero ler',completed:'Concluído',paused:'Pausado'};
 const save=()=>{localStorage.setItem(KEY,JSON.stringify(data));render()};
 function notify(s){const t=$('#toast');t.innerHTML='<div class="notice">'+esc(s)+'</div>';clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.innerHTML='',2800)}
+
+function syncLabel(text,state){const el=$('#syncStatus');if(!el)return;el.textContent=text;el.className='sync-pill '+(state||'offline')}
+function openAuth(){const m=$('#authModal');m.classList.add('open');m.setAttribute('aria-hidden','false');$('#authMessage').textContent='';if(currentUser){$('#authSignedOut').hidden=true;$('#authSignedIn').hidden=false;$('#authUserEmail').textContent=currentUser.email||'Conta conectada';$('#authSyncMessage').textContent='Seus dados estão protegidos pela sua conta.';}else{authMode='signin';updateAuthMode();$('#authSignedOut').hidden=false;$('#authSignedIn').hidden=true;}}
+function closeAuth(){const m=$('#authModal');m.classList.remove('open');m.setAttribute('aria-hidden','true')}
+function updateAuthMode(){const signup=authMode==='signup';$('#authTitle').textContent=signup?'Crie seu espaço pessoal.':'Seu espaço, em todos os dispositivos.';$('#authSubtitle').textContent=signup?'Crie uma conta para sincronizar livros e ideias.':'Entre para manter seus livros e ideias sincronizados.';$('#authSubmit').textContent=signup?'Criar conta':'Entrar';$('#authPassword').autocomplete=signup?'new-password':'current-password';$('#authSwitchText').textContent=signup?'Já tem uma conta?':'Ainda não tem conta?';$('#authSwitch').textContent=signup?'Entrar':'Criar conta';}
+async function authenticate(e){e.preventDefault();const email=$('#authEmail').value.trim(),password=$('#authPassword').value;const btn=$('#authSubmit');btn.disabled=true;btn.textContent=authMode==='signup'?'Criando...':'Entrando...';$('#authMessage').textContent='';try{if(authMode==='signup'){const {data:result,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin}});if(error)throw error;if(!result.session){$('#authMessage').textContent='Conta criada. Confira seu e-mail para confirmar o cadastro e depois entre por aqui.';}else{currentUser=result.user;await syncCloud();closeAuth();}}else{const {data:result,error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;currentUser=result.user;await syncCloud();closeAuth();}}catch(err){$('#authMessage').textContent=authError(err);}finally{btn.disabled=false;updateAuthMode();}}
+function authError(err){const m=String(err?.message||'');if(/Invalid login credentials/i.test(m))return'E-mail ou senha incorretos.';if(/already registered/i.test(m))return'Este e-mail já tem uma conta. Tente entrar.';if(/Password should be/i.test(m))return'A senha não atende aos requisitos mínimos.';return m||'Não foi possível concluir. Tente novamente.'}
+function timestampOf(x){const v=x?.updatedAt||x?.createdAt||x?.updated_at||x?.created_at||0;const n=Date.parse(v);return Number.isFinite(n)?n:0}
+function mergeById(localRows,remoteRows,toLocal){const map=new Map();for(const row of remoteRows||[]){const item=toLocal(row);map.set(item.id,item)}for(const item of localRows||[]){const old=map.get(item.id);if(!old||timestampOf(item)>timestampOf(old))map.set(item.id,item)}return Array.from(map.values())}
+async function syncCloud(){if(!currentUser||syncInProgress)return;syncInProgress=true;syncLabel('Sincronizando...','pending');$('#syncButton').disabled=true;try{
+  const [{data:remoteBooks,error:bookErr},{data:remoteNotes,error:noteErr}]=await Promise.all([
+    sb.from('books').select('*').eq('user_id',currentUser.id),
+    sb.from('notes').select('*').eq('user_id',currentUser.id)
+  ]);
+  if(bookErr)throw bookErr;if(noteErr)throw noteErr;
+  const books=mergeById(data.books,remoteBooks||[],r=>({id:r.id,title:r.title,author:r.author||'',publisher:r.publisher||'',publishedYear:r.published_year||'',isbn:r.isbn||'',area:r.area_name||'Outros',status:r.status==='to_read'?'want_to_read':r.status,openLibraryKey:r.open_library_key||'',coverId:r.cover_id||'',createdAt:r.created_at,updatedAt:r.updated_at}));
+  const notes=mergeById(data.notes,remoteNotes||[],r=>({id:r.id,kind:r.kind,content:r.content,bookId:r.book_id||'',concepts:r.concept_names||[],createdAt:r.created_at,updatedAt:r.updated_at}));
+  const bookRows=books.map(b=>({id:b.id,user_id:currentUser.id,title:b.title,author:b.author||null,publisher:b.publisher||null,published_year:b.publishedYear||null,isbn:b.isbn||null,status:b.status==='want_to_read'?'to_read':(b.status||'reading'),area_name:b.area||'Outros',open_library_key:b.openLibraryKey||null,cover_id:b.coverId||null,created_at:b.createdAt||new Date().toISOString(),updated_at:b.updatedAt||b.createdAt||new Date().toISOString()}));
+  const noteRows=notes.map(n=>({id:n.id,user_id:currentUser.id,book_id:n.bookId||null,kind:n.kind||'reflection',content:n.content||'',concept_names:Array.isArray(n.concepts)?n.concepts:[],created_at:n.createdAt||new Date().toISOString(),updated_at:n.updatedAt||n.createdAt||new Date().toISOString(),origin:'manual'}));
+  if(bookRows.length){const {error}=await sb.from('books').upsert(bookRows,{onConflict:'id'});if(error)throw error;}
+  if(noteRows.length){const {error}=await sb.from('notes').upsert(noteRows,{onConflict:'id'});if(error)throw error;}
+  const [{data:verifiedBooks,error:vbe},{data:verifiedNotes,error:vne}]=await Promise.all([
+    sb.from('books').select('*').eq('user_id',currentUser.id),
+    sb.from('notes').select('*').eq('user_id',currentUser.id)
+  ]);
+  if(vbe)throw vbe;if(vne)throw vne;
+  data.books=mergeById(books,verifiedBooks||[],r=>({id:r.id,title:r.title,author:r.author||'',publisher:r.publisher||'',publishedYear:r.published_year||'',isbn:r.isbn||'',area:r.area_name||'Outros',status:r.status==='to_read'?'want_to_read':r.status,openLibraryKey:r.open_library_key||'',coverId:r.cover_id||'',createdAt:r.created_at,updatedAt:r.updated_at}));
+  data.notes=mergeById(notes,verifiedNotes||[],r=>({id:r.id,kind:r.kind,content:r.content,bookId:r.book_id||'',concepts:r.concept_names||[],createdAt:r.created_at,updatedAt:r.updated_at}));
+  localStorage.setItem(KEY,JSON.stringify(data));render();syncLabel('Sincronizado','');notify('Seus livros e ideias estão sincronizados.');
+}catch(err){syncLabel('Falha na sincronização','offline');notify('Não foi possível sincronizar: '+authError(err));console.error('Supabase sync:',err);}finally{syncInProgress=false;$('#syncButton').disabled=false;}}
+async function initializeAuth(){try{const {data:sessionData,error}=await sb.auth.getSession();if(error)throw error;if(sessionData.session?.user){currentUser=sessionData.session.user;$('#authButton').textContent='Conta';$('#syncButton').style.display='inline-flex';await syncCloud();}else{syncLabel('Somente neste dispositivo','offline');}}catch(err){syncLabel('Sincronização indisponível','offline');console.error(err);}authReady=true;}
+sb.auth.onAuthStateChange((event,session)=>{if(!authReady)return;const user=session?.user||null;if(user?.id!==currentUser?.id){currentUser=user;if(user){$('#authButton').textContent='Conta';$('#syncButton').style.display='inline-flex';setTimeout(()=>syncCloud(),0);}else{$('#authButton').textContent='Entrar';$('#syncButton').style.display='none';syncLabel('Somente neste dispositivo','offline');}}});
+
 function bookName(id){return data.books.find(b=>b.id===id)?.title||'Reflexão pessoal'}
 function concepts(){return [...new Set(data.notes.flatMap(n=>Array.isArray(n.concepts)?n.concepts:[]))].sort((a,b)=>a.localeCompare(b,'pt-BR'))}
 function stats(){return '<div class="stats"><div class="stat"><strong>'+data.books.length+'</strong><span>Livros na biblioteca</span></div><div class="stat"><strong>'+data.notes.length+'</strong><span>Anotações guardadas</span></div><div class="stat"><strong>'+concepts().length+'</strong><span>Conceitos mapeados</span></div></div>'}
@@ -64,5 +166,16 @@ function exportData(){let blob=new Blob([JSON.stringify({schemaVersion:1,exporte
 async function importData(e){try{let f=e.target.files[0],x=JSON.parse(await f.text());if(x.schemaVersion!==1||!Array.isArray(x.books)||!Array.isArray(x.notes))throw Error();data={books:x.books,notes:x.notes,connections:x.connections||[]};save();notify('Backup importado com sucesso.')}catch{notify('Arquivo inválido ou incompatível.')}e.target.value=''}
 document.addEventListener('click',e=>{let t=e.target.closest('[data-tab],[data-action]');if(t){setTab(t.dataset.tab||t.dataset.action)}});
 $('#exportTop').addEventListener('click',exportData);$('#searchFocus').addEventListener('click',()=>{setTab('ideas');setTimeout(()=>$('#search')?.focus(),30)});
+
+$('#authButton').addEventListener('click',openAuth);
+$('#authClose').addEventListener('click',closeAuth);
+$('#authModal').addEventListener('click',e=>{if(e.target.id==='authModal')closeAuth()});
+$('#authForm').addEventListener('submit',authenticate);
+$('#authSwitch').addEventListener('click',()=>{authMode=authMode==='signin'?'signup':'signin';updateAuthMode();$('#authMessage').textContent='';});
+$('#authSyncNow').addEventListener('click',async()=>{await syncCloud();if(!syncInProgress)closeAuth()});
+$('#syncButton').addEventListener('click',syncCloud);
+$('#authSignOut').addEventListener('click',async()=>{const {error}=await sb.auth.signOut();if(error){$('#authMessage').textContent=authError(error);return;}currentUser=null;$('#authButton').textContent='Entrar';$('#syncButton').style.display='none';syncLabel('Somente neste dispositivo','offline');closeAuth();notify('Você saiu da sua conta. Os dados locais permanecem neste aparelho.');});
+initializeAuth();
+
 render();
 </script></body></html>
