@@ -4,7 +4,8 @@ Aplicativo pessoal de conhecimento, com política de custo obrigatório de R$ 0,
 
 ## Estado publicado
 - MVP web: https://segundo-cerebro-ed1.pages.dev
-- Frontend atual em `site/index.html`, com cadastro de livros, pesquisa bibliográfica Open Library, preenchimento automático de metadados, captura de notas, conceitos, busca e backup JSON.
+- Frontend atual em `site/index.html`, com pesquisa de livros em Open Library + Google Books, preenchimento automático de metadados, captura de notas, conceitos, busca e backup JSON.
+- Layout mobile refinado com mais respiro, indicadores reorganizados, navegação inferior mais confortável e login em formato de folha inferior.
 - Supabase Auth e sincronização de livros/anotações adicionados ao frontend. O armazenamento local continua ativo como base offline.
 - Interface com navegação adaptativa, tipografia do sistema, tema claro/escuro, foco por teclado, respeito a movimento reduzido e transições mais fluidas.
 - Deployment da integração Supabase concluído com status `success` em 21/12/2026.
