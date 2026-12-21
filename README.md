@@ -4,7 +4,7 @@ Aplicativo pessoal de conhecimento, com política de custo obrigatório de R$ 0,
 
 ## Estado publicado
 - MVP web: https://segundo-cerebro-ed1.pages.dev
-- Frontend atual em `site/index.html`, com cadastro de livros, captura de notas, tags/conceitos, busca e backup JSON.
+- Frontend atual em `site/index.html`, com cadastro de livros, pesquisa bibliográfica Open Library, preenchimento automático de metadados, captura de notas, conceitos, busca e backup JSON.
 - Persistência atual: armazenamento local do navegador.
 - Interface renovada com navegação adaptativa, tipografia do sistema, suporte a tema claro/escuro, foco por teclado e respeito a movimento reduzido.
 - Deployment da renovação concluído com status `success` em 21/12/2026.
