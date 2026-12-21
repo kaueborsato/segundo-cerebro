@@ -415,6 +415,86 @@ input[type="date"] {
   }
 }
 
+
+
+/* iPhone Safari — dimensionamento estrito dos campos e das colunas */
+*,*::before,*::after{box-sizing:border-box}
+#journalForm,#journalForm *,.global-search-controls,.global-search-controls *{
+  min-width:0;
+}
+#journalForm{
+  display:block;
+  width:100%;
+  max-width:100%;
+}
+#journalForm .field{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  width:100%;
+  max-width:100%;
+}
+#journalForm .field>input,
+#journalForm .field>textarea,
+#journalForm .field>select{
+  display:block;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  box-sizing:border-box;
+}
+#journalForm input[type="date"],
+#globalSearchFrom,
+#globalSearchTo{
+  -webkit-appearance:none;
+  appearance:none;
+  display:block;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  box-sizing:border-box;
+  font-size:16px;
+  padding-inline:12px;
+}
+#journalForm input[type="date"]::-webkit-date-and-time-value{
+  min-width:0;
+  text-align:left;
+}
+#journalForm input[type="date"]::-webkit-calendar-picker-indicator{
+  margin:0;
+  padding:0;
+}
+.global-search-controls{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  width:100%;
+  max-width:100%;
+  gap:10px;
+}
+.global-search-controls>label{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  min-width:0;
+  width:100%;
+  max-width:100%;
+}
+.global-search-controls input,
+.global-search-controls select{
+  display:block;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  box-sizing:border-box;
+}
+@media(max-width:600px){
+  .global-search-controls{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    column-gap:10px;
+    row-gap:12px;
+  }
+  .global-search-controls>label:first-child{grid-column:1/-1}
+  .global-search-controls>label:nth-child(2),
+  .global-search-controls>label:nth-child(3){grid-column:auto}
+}
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
 </head>
 <body><div class="app">
