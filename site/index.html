@@ -264,6 +264,113 @@ input:focus,textarea:focus,select:focus{background:var(--surface);border-color:v
 }
 @media(min-width:761px){.editorial-bottom-nav{display:none}}
 @media(prefers-color-scheme:dark){@media(max-width:760px){.editorial-bottom-nav{background:#f6f4ed;border-top-color:#d1cfc2}.editorial-bottom-nav button{color:#7a7a70}.editorial-bottom-nav button.active{color:#212624}}}
+
+/*
+ * Visual refinement inspired by Unslop by Damir Sokolovsky (CC BY 4.0):
+ * https://github.com/heydamir/unslop
+ * Liquid Glass-inspired CSS adaptation (not the original React/WebGL components):
+ * https://github.com/bilalgursen/liquid-glass (MIT)
+ * Adapted for this project's vanilla HTML/CSS/JS stack.
+ */
+:root{
+ --glass-stroke:rgba(255,255,255,.62);
+ --glass-highlight:rgba(255,255,255,.72);
+ --glass-shadow:0 5px 16px rgba(34,37,29,.08),inset 0 1px 0 rgba(255,255,255,.68);
+ --control-radius:13px;
+ --ease-out:cubic-bezier(.22,1,.36,1);
+}
+@media(prefers-color-scheme:dark){
+ :root{
+  --glass-stroke:rgba(255,255,255,.13);
+  --glass-highlight:rgba(255,255,255,.12);
+  --glass-shadow:0 6px 18px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.12);
+ }
+}
+/* Unslop pass: quieter chrome, one neutral surface system, less decorative motion. */
+.app{background:var(--bg)}
+.sidebar{background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none}
+.brand{padding-bottom:30px}
+.brand-mark{box-shadow:none}
+.brand b{letter-spacing:.08em}
+.nav-label{font-size:10px;letter-spacing:.08em;text-transform:none}
+.eyebrow{font-size:11px;letter-spacing:.07em;text-transform:none;font-weight:600;margin-bottom:14px}
+.kind{text-transform:none;letter-spacing:.025em;font-size:10px}
+.field span{font-size:12px;letter-spacing:0}
+.meta,.stat span{letter-spacing:0}
+.quick{background:var(--surface);border-radius:15px}
+.surface{border-radius:17px;box-shadow:0 2px 12px rgba(35,38,28,.025)}
+.stats{box-shadow:none}
+.quick:hover,.book-row:hover,.book-result:hover,.concept:hover{transform:none;box-shadow:0 3px 12px rgba(35,38,28,.045);border-color:color-mix(in srgb,var(--accent) 24%,var(--line))}
+.content{animation-duration:.28s}
+button,a,input,textarea,select{ -webkit-tap-highlight-color:transparent }
+button:disabled{cursor:not-allowed;opacity:.55;transform:none!important;box-shadow:none!important}
+.primary,.secondary,.icon-btn,.quiet,.md-toggle,.auth-close,.mobile-compose,.sidebar-compose,.book-result button,.attachment-item button{
+ position:relative;
+ isolation:isolate;
+ overflow:hidden;
+ border-radius:var(--control-radius);
+ transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .22s var(--ease-out),transform .18s var(--ease-out);
+}
+.primary{
+ background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 88%,white),var(--accent));
+ border-color:color-mix(in srgb,var(--accent) 82%,white);
+ color:#fffefa;
+ box-shadow:var(--glass-shadow);
+ text-shadow:0 1px 1px rgba(0,0,0,.12);
+}
+.secondary,.icon-btn,.md-toggle,.auth-close,.book-result button,.attachment-item button{
+ background:linear-gradient(180deg,color-mix(in srgb,var(--surface) 86%,white),color-mix(in srgb,var(--surface) 96%,var(--surface-2)));
+ border-color:color-mix(in srgb,var(--line) 72%,var(--glass-stroke));
+ box-shadow:var(--glass-shadow);
+}
+.quiet{background:color-mix(in srgb,var(--surface) 38%,transparent);border-color:transparent}
+.primary:hover{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 80%,white),color-mix(in srgb,var(--accent) 94%,black));box-shadow:0 6px 17px rgba(30,34,25,.12),inset 0 1px 0 rgba(255,255,255,.32)}
+.secondary:hover,.icon-btn:hover,.md-toggle:hover,.auth-close:hover,.book-result button:hover,.attachment-item button:hover{background:linear-gradient(180deg,var(--surface),var(--surface-2));border-color:color-mix(in srgb,var(--accent) 24%,var(--line));box-shadow:var(--glass-shadow)}
+.primary:active,.secondary:active,.icon-btn:active,.quiet:active,.md-toggle:active,.auth-close:active,.mobile-compose:active,.sidebar-compose:active,.book-result button:active,.attachment-item button:active{transform:scale(.975);box-shadow:inset 0 1px 3px rgba(20,22,18,.12)}
+#quickCapture{background:linear-gradient(180deg,color-mix(in srgb,var(--accent-soft) 72%,white),var(--accent-soft));box-shadow:var(--glass-shadow)}
+#searchFocus,#exportTop{background:transparent;box-shadow:none}
+.mobile-compose{background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 80%,white),var(--accent) 72%);border:1px solid rgba(255,255,255,.32);box-shadow:0 8px 22px rgba(30,34,25,.17),inset 0 1px 0 rgba(255,255,255,.42);backdrop-filter:blur(18px) saturate(1.35);-webkit-backdrop-filter:blur(18px) saturate(1.35)}
+.topbar{background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(24px) saturate(1.25);-webkit-backdrop-filter:blur(24px) saturate(1.25)}
+.sync-pill{box-shadow:inset 0 1px 0 var(--glass-highlight)}
+input,textarea,select{background:color-mix(in srgb,var(--surface) 90%,var(--surface-2));border-color:color-mix(in srgb,var(--line) 82%,transparent);box-shadow:inset 0 1px 1px rgba(30,32,25,.025)}
+input:focus,textarea:focus,select:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 15%,transparent);border-color:var(--accent)}
+.auth-modal{background:rgba(20,22,18,.34);backdrop-filter:blur(18px) saturate(1.15);-webkit-backdrop-filter:blur(18px) saturate(1.15)}
+.auth-card{box-shadow:0 18px 55px rgba(0,0,0,.16),inset 0 1px 0 var(--glass-highlight)}
+.notice{box-shadow:0 8px 24px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.12)}
+/* Keep the typographic Figma navigation distinct; glass belongs to the controls, not every surface. */
+.editorial-bottom-nav{backdrop-filter:none;-webkit-backdrop-filter:none}
+@media(max-width:760px){
+ .topbar{background:color-mix(in srgb,var(--bg) 76%,transparent);backdrop-filter:blur(22px) saturate(1.2);-webkit-backdrop-filter:blur(22px) saturate(1.2)}
+ .mobile-compose{width:56px;height:56px;border-radius:18px}
+ .editorial-bottom-nav{background:color-mix(in srgb,#f6f4ed 94%,transparent)}
+ .editorial-bottom-nav button{letter-spacing:.7px}
+ .editorial-bottom-nav .tab-label{letter-spacing:.7px}
+ .auth-card{box-shadow:0 -10px 36px rgba(0,0,0,.12),inset 0 1px 0 var(--glass-highlight)}
+}
+@media(hover:hover){
+ .primary:hover,.secondary:hover,.icon-btn:hover,.md-toggle:hover{transform:translateY(-1px)}
+}
+@media(prefers-reduced-transparency:reduce){
+ .topbar,.auth-modal,.mobile-compose,.auth-card,.secondary,.icon-btn,.md-toggle{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ .topbar{background:var(--bg)}
+ .auth-modal{background:rgba(20,22,18,.58)}
+ .mobile-compose{background:var(--accent)}
+ .secondary,.icon-btn,.md-toggle{background:var(--surface)}
+}
+@media(prefers-contrast:more){
+ .secondary,.icon-btn,.md-toggle,.auth-close{border-color:color-mix(in srgb,var(--text) 35%,var(--line))}
+ .muted,.meta,.intro{color:var(--text)}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ .topbar{background:var(--bg)}
+ .auth-modal{background:rgba(20,22,18,.58)}
+ .mobile-compose{background:var(--accent)}
+}
+@media(prefers-reduced-motion:reduce){
+ .primary,.secondary,.icon-btn,.quiet,.md-toggle,.auth-close,.mobile-compose,.sidebar-compose{transition:none!important}
+ .primary:active,.secondary:active,.icon-btn:active,.quiet:active,.md-toggle:active,.auth-close:active,.mobile-compose:active{transform:none}
+}
+
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
 </head>
 <body><div class="app">
