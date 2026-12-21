@@ -357,18 +357,120 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);background:va
 }
 
 @media(prefers-color-scheme:dark){.primary,.mobile-compose{color:#171915}}
+
+/* Liquid Glass — material aplicado somente à camada funcional */
+:root{
+  --glass-fill:rgba(255,254,250,.68);
+  --glass-fill-strong:rgba(255,254,250,.82);
+  --glass-rim:rgba(255,255,255,.72);
+  --glass-control-shadow:0 3px 12px rgba(28,32,24,.10),inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(40,43,34,.07);
+  --glass-motion:cubic-bezier(.22,1,.36,1);
+}
+@media(prefers-color-scheme:dark){:root{
+  --glass-fill:rgba(34,38,31,.72);--glass-fill-strong:rgba(34,38,31,.86);
+  --glass-rim:rgba(255,255,255,.16);
+  --glass-control-shadow:0 4px 14px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(0,0,0,.24);
+}}
+[data-glass="toolbar"],[data-glass="navigation"]{
+  background:radial-gradient(120% 150% at var(--glass-x,50%) var(--glass-y,0%),rgba(255,255,255,.16),transparent 58%),var(--glass-fill);
+  -webkit-backdrop-filter:blur(22px) saturate(1.45);backdrop-filter:blur(22px) saturate(1.45);
+  border-color:var(--glass-rim);box-shadow:inset 0 1px 0 rgba(255,255,255,.36);
+}
+[data-glass="toolbar"]{border-bottom:1px solid var(--glass-rim)}
+[data-glass="navigation"]{border-right:1px solid var(--glass-rim)}
+[data-glass="toolbar-control"],[data-glass="toolbar-action"],[data-glass="compose"]{
+  position:relative;isolation:isolate;overflow:hidden;
+  background:radial-gradient(120% 100% at var(--glass-x,50%) var(--glass-y,0%),rgba(255,255,255,.52),transparent 66%),linear-gradient(155deg,rgba(255,255,255,.32),rgba(255,255,255,.06) 52%),var(--glass-fill);
+  border:1px solid var(--glass-rim);box-shadow:var(--glass-control-shadow);
+  -webkit-backdrop-filter:blur(14px) saturate(1.55);backdrop-filter:blur(14px) saturate(1.55);
+  transition:transform .18s var(--glass-motion),background-color .18s var(--glass-motion),box-shadow .18s var(--glass-motion);
+}
+[data-glass="toolbar-control"]{color:var(--text)}
+[data-glass="toolbar-action"]{
+  background:radial-gradient(120% 100% at var(--glass-x,50%) var(--glass-y,0%),rgba(255,255,255,.35),transparent 66%),linear-gradient(155deg,rgba(255,255,255,.2),rgba(255,255,255,0) 58%),color-mix(in srgb,var(--accent) 92%,transparent);
+  color:#fffefa;
+}
+[data-glass="compose"]{
+  background:radial-gradient(120% 100% at var(--glass-x,50%) var(--glass-y,0%),rgba(255,255,255,.62),transparent 64%),linear-gradient(150deg,rgba(255,255,255,.28),rgba(255,255,255,0) 60%),color-mix(in srgb,var(--accent) 90%,transparent);
+  color:#fffefa;border-color:rgba(255,255,255,.64);
+  box-shadow:0 7px 20px rgba(28,32,24,.18),inset 0 1px 0 rgba(255,255,255,.74),inset 0 -1px 0 rgba(20,24,18,.14);
+}
+[data-glass="toolbar-control"]:hover,[data-glass="toolbar-action"]:hover,[data-glass="compose"]:hover{
+  transform:translateY(-1px);box-shadow:0 7px 18px rgba(28,32,24,.14),inset 0 1px 0 rgba(255,255,255,.78),inset 0 -1px 0 rgba(40,43,34,.07);
+}
+[data-glass="toolbar-control"]:active,[data-glass="toolbar-action"]:active,[data-glass="compose"]:active{
+  transform:scale(.96);box-shadow:inset 0 2px 5px rgba(25,28,22,.14),inset 0 1px 0 rgba(255,255,255,.38);
+}
+@media(prefers-color-scheme:dark){
+  [data-glass="toolbar-action"],[data-glass="compose"]{color:#171915}
+  [data-glass="toolbar-control"]:hover,[data-glass="toolbar-action"]:hover,[data-glass="compose"]:hover{box-shadow:0 8px 20px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.22)}
+}
+.editorial-bottom-nav[data-glass="tabbar"]{
+  --glass-lens-x:14px;--glass-lens-width:0px;position:fixed;
+  background:radial-gradient(140% 100% at var(--glass-x,50%) var(--glass-y,0%),rgba(255,255,255,.22),transparent 62%),var(--glass-fill);
+  border-top:1px solid var(--glass-rim);box-shadow:0 -8px 30px rgba(24,28,21,.055),inset 0 1px 0 rgba(255,255,255,.5);
+  -webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);overflow:hidden;
+}
+.editorial-bottom-nav .glass-lens{
+  position:absolute;z-index:0;left:0;top:4px;bottom:4px;width:var(--glass-lens-width);
+  transform:translateX(var(--glass-lens-x));border:1px solid var(--glass-rim);border-radius:12px;
+  background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.78),transparent 72%),linear-gradient(155deg,rgba(255,255,255,.32),rgba(255,255,255,.1) 60%),color-mix(in srgb,var(--surface) 72%,transparent);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.72),inset 0 -1px 0 rgba(35,38,30,.07),0 2px 8px rgba(28,32,24,.07);
+  pointer-events:none;transition:transform .42s var(--glass-motion),width .42s var(--glass-motion);
+}
+@media(prefers-color-scheme:dark){.editorial-bottom-nav .glass-lens{
+  background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.2),transparent 72%),linear-gradient(155deg,rgba(255,255,255,.1),rgba(255,255,255,.025) 60%),color-mix(in srgb,var(--surface) 75%,transparent);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(0,0,0,.18),0 2px 8px rgba(0,0,0,.18);
+}}
+.editorial-bottom-nav button{z-index:1}
+.editorial-bottom-nav button.active{background:transparent}
+.editorial-bottom-nav button:before{z-index:1}
+[data-glass="dialog"]{
+  background:radial-gradient(120% 100% at var(--glass-x,50%) var(--glass-y,0%),rgba(255,255,255,.28),transparent 62%),linear-gradient(155deg,rgba(255,255,255,.2),rgba(255,255,255,.035) 55%),var(--glass-fill-strong);
+  border:1px solid var(--glass-rim);box-shadow:0 22px 64px rgba(15,18,13,.22),inset 0 1px 0 rgba(255,255,255,.64);
+  -webkit-backdrop-filter:blur(28px) saturate(1.45);backdrop-filter:blur(28px) saturate(1.45);
+}
+.auth-modal{background:rgba(18,20,16,.34);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+@media(prefers-color-scheme:dark){
+  [data-glass="dialog"]{box-shadow:0 24px 70px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.18)}
+  .auth-modal{background:rgba(0,0,0,.42)}
+}
+[data-glass="toast"]{
+  background:color-mix(in srgb,var(--surface) 76%,transparent);color:var(--text);
+  border:1px solid var(--glass-rim);box-shadow:0 8px 24px rgba(20,23,18,.12),inset 0 1px 0 rgba(255,255,255,.52);
+  -webkit-backdrop-filter:blur(18px) saturate(1.45);backdrop-filter:blur(18px) saturate(1.45);
+}
+@media(prefers-color-scheme:dark){[data-glass="toast"]{box-shadow:0 8px 24px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.16)}}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
+  [data-glass="toolbar"],[data-glass="navigation"],.editorial-bottom-nav[data-glass="tabbar"]{background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+  [data-glass="toolbar-control"],[data-glass="toolbar-action"],[data-glass="compose"],[data-glass="dialog"],[data-glass="toast"]{
+    -webkit-backdrop-filter:none;backdrop-filter:none;background:var(--surface);border:1px solid var(--line);box-shadow:none;
+  }
+  .editorial-bottom-nav .glass-lens{background:var(--accent-soft);border-color:var(--line);box-shadow:none}
+  .auth-modal{-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .editorial-bottom-nav .glass-lens{transition:none}
+  [data-glass="toolbar-control"],[data-glass="toolbar-action"],[data-glass="compose"]{transition:none}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  [data-glass="toolbar"],[data-glass="navigation"],.editorial-bottom-nav[data-glass="tabbar"]{background:var(--surface)}
+  [data-glass="toolbar-control"],[data-glass="toolbar-action"],[data-glass="compose"],[data-glass="dialog"],[data-glass="toast"]{background:var(--surface)}
+}
+
+@media(max-width:760px){#quickCapture{display:none}}
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
 </head>
 <body><div class="app">
-<aside class="sidebar"><div class="brand"><div><b>Segundo Cérebro</b><small>Anotações, leituras e reflexões</small></div></div><div class="nav-label">Biblioteca</div><nav class="nav" id="sideNav">
+<aside class="sidebar" data-glass="navigation"><div class="brand"><div><b>Segundo Cérebro</b><small>Anotações, leituras e reflexões</small></div></div><div class="nav-label">Biblioteca</div><nav class="nav" id="sideNav">
 <button data-tab="home" class="active">Início</button><button data-tab="books">Livros</button><button data-tab="ideas">Ideias</button><button data-tab="journal">Diário</button><button data-tab="map">Mapa de conceitos</button></nav>
-<button class="sidebar-compose primary" data-action="capture" type="button"><span aria-hidden="true">＋</span> Nova anotação</button><div class="side-bottom"><span class="privacy-dot"></span>Dados locais com sincronização opcional<br><span style="display:block;margin:8px 0 0 14px">Seus dados são seus.</span></div></aside>
-<div class="main"><header class="topbar"><div class="mobile-brand">Segundo Cérebro</div><div class="crumb" id="crumb">Seu espaço pessoal</div><div class="top-actions"><span class="sync-pill offline" id="syncStatus">Somente neste dispositivo</span><button class="icon-btn" id="authButton" title="Conta e sincronização">Entrar</button><button class="icon-btn" id="syncButton" title="Sincronizar agora" style="display:none">↻</button><button class="icon-btn" id="quickCapture" aria-label="Captura rápida" title="Captura rápida">✎</button><button class="icon-btn" id="searchFocus" aria-label="Buscar anotações" title="Buscar">⌕</button><button class="icon-btn" id="exportTop" aria-label="Exportar backup" title="Exportar backup">↧</button></div></header>
+<button class="sidebar-compose primary" data-glass="toolbar-action" data-action="capture" type="button"><span aria-hidden="true">＋</span> Nova anotação</button><div class="side-bottom"><span class="privacy-dot"></span>Dados locais com sincronização opcional<br><span style="display:block;margin:8px 0 0 14px">Seus dados são seus.</span></div></aside>
+<div class="main"><header class="topbar" data-glass="toolbar"><div class="mobile-brand">Segundo Cérebro</div><div class="crumb" id="crumb">Seu espaço pessoal</div><div class="top-actions"><span class="sync-pill offline" id="syncStatus">Somente neste dispositivo</span><button class="icon-btn" data-glass="toolbar-control" id="authButton" title="Conta e sincronização">Entrar</button><button class="icon-btn" data-glass="toolbar-control" id="syncButton" title="Sincronizar agora" style="display:none">↻</button><button class="icon-btn" data-glass="toolbar-control" id="quickCapture" aria-label="Captura rápida" title="Captura rápida">✎</button><button class="icon-btn" data-glass="toolbar-control" id="searchFocus" aria-label="Buscar anotações" title="Buscar">⌕</button><button class="icon-btn" data-glass="toolbar-control" id="exportTop" aria-label="Exportar backup" title="Exportar backup">↧</button></div></header>
 <main class="content" id="view" tabindex="-1"></main></div>
-<button class="mobile-compose" data-action="capture" type="button" aria-label="Criar nova anotação"><span aria-hidden="true">＋</span></button><nav class="bottom-nav editorial-bottom-nav" id="bottomNav" aria-label="Navegação principal"><button data-tab="home" data-index="01" class="active"><span class="tab-label">Início</span></button><button data-tab="ideas" data-index="02"><span class="tab-label">Ideias</span></button><button data-tab="journal" data-index="03"><span class="tab-label">Diário</span></button><button data-tab="books" data-index="04"><span class="tab-label">Livros</span></button><button data-tab="map" data-index="05"><span class="tab-label">Mapa</span></button></nav>
+<button class="mobile-compose" data-glass="compose" data-action="capture" type="button" aria-label="Criar nova anotação"><span aria-hidden="true">＋</span></button><nav class="bottom-nav editorial-bottom-nav" id="bottomNav" data-glass="tabbar" aria-label="Navegação principal"><span class="glass-lens" aria-hidden="true"></span><button data-tab="home" data-index="01" class="active"><span class="tab-label">Início</span></button><button data-tab="ideas" data-index="02"><span class="tab-label">Ideias</span></button><button data-tab="journal" data-index="03"><span class="tab-label">Diário</span></button><button data-tab="books" data-index="04"><span class="tab-label">Livros</span></button><button data-tab="map" data-index="05"><span class="tab-label">Mapa</span></button></nav>
 </div>
 <div class="auth-modal" id="authModal" aria-hidden="true">
-  <section class="auth-card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <section class="auth-card" data-glass="dialog" role="dialog" aria-modal="true" aria-labelledby="authTitle">
     <div class="auth-head"><div><h2 id="authTitle">Seu espaço, em todos os dispositivos.</h2><p id="authSubtitle">Entre para manter seus livros e ideias sincronizados.</p></div><button class="auth-close" id="authClose" type="button" aria-label="Fechar">×</button></div>
     <div id="authSignedOut">
       <form id="authForm">
@@ -387,7 +489,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent);background:va
   </section>
 </div>
 <div class="auth-modal" id="quickModal" aria-hidden="true">
-  <section class="auth-card" role="dialog" aria-modal="true" aria-labelledby="quickTitle">
+  <section class="auth-card" data-glass="dialog" role="dialog" aria-modal="true" aria-labelledby="quickTitle">
     <div class="auth-head"><div><h2 id="quickTitle">Captura rápida</h2><p>Registre agora. Organize depois.</p></div><button class="auth-close" id="quickClose" type="button" aria-label="Fechar">×</button></div>
     <form id="quickForm"><label class="field"><span>Seu pensamento <small>· Markdown disponível</small></span><textarea name="content" data-md-source="quick" required autofocus placeholder="Escreva uma ideia, lembrança ou algo para não esquecer..." style="min-height:180px"></textarea><button class="md-toggle" type="button" data-md-toggle="quick">Pré-visualizar Markdown</button><div class="md-preview" data-md-preview="quick" hidden></div></label><label class="field"><span>Anexos <small>· PDF ou imagem, até 10 MB por arquivo</small></span><input name="attachments" type="file" accept="application/pdf,image/jpeg,image/png,image/webp" multiple><small class="attachment-help">Entre na sua conta para enviar arquivos privados.</small></label><div class="form-grid"><label class="field"><span>Tipo</span><select name="kind"><option value="idea">Ideia</option><option value="reflection">Reflexão</option><option value="quote">Citação</option><option value="question">Pergunta</option></select></label><label class="field"><span>Conceitos (opcional)</span><input name="concepts" placeholder="Foco, criatividade"></label></div><button class="primary" type="submit">Guardar pensamento</button></form>
   </section>
@@ -404,7 +506,7 @@ let currentUser=null,authMode='signin',syncInProgress=false,authReady=false,sync
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const kindName={quote:'Citação',reflection:'Reflexão',idea:'Ideia',summary:'Resumo',question:'Pergunta'},statusName={reading:'Lendo',want_to_read:'Quero ler',completed:'Concluído',paused:'Pausado'};
 const save=()=>{localStorage.setItem(KEY,JSON.stringify(data));render();if(currentUser)setTimeout(()=>syncCloud(),0)};
-function notify(s){const t=$('#toast');t.innerHTML='<div class="notice">'+esc(s)+'</div>';clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.innerHTML='',2800)}
+function notify(s){const t=$('#toast');t.innerHTML='<div class="notice" data-glass="toast">'+esc(s)+'</div>';clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.innerHTML='',2800)}
 
 function syncLabel(text,state){const el=$('#syncStatus');if(!el)return;el.textContent=text;el.className='sync-pill '+(state||'offline')}
 function openAuth(){const m=$('#authModal');m.classList.add('open');m.setAttribute('aria-hidden','false');$('#authMessage').textContent='';if(currentUser){$('#authSignedOut').hidden=true;$('#authSignedIn').hidden=false;$('#authUserEmail').textContent=currentUser.email||'Conta conectada';$('#authSyncMessage').textContent='Seus dados estão protegidos pela sua conta.';}else{authMode='signin';updateAuthMode();$('#authSignedOut').hidden=false;$('#authSignedIn').hidden=true;}}
@@ -466,7 +568,8 @@ function restoreNote(id){const note=data.notes.find(n=>n.id===id&&n.deletedAt);i
 function empty(title,desc){return '<div class="empty"><strong>'+title+'</strong>'+desc+'</div>'}
 function backup(){return '<section class="backup-row"><p><b>Seus dados são seus.</b>Exporte uma cópia ou importe um backup.</p><div class="form-actions"><button class="secondary" id="export">Exportar JSON</button><label class="secondary file-label">Importar JSON<input id="import" type="file" accept="application/json" hidden></label></div></section>'}
 function setTab(t){tab=t;const view=$('#view');view.classList.remove('view-enter');render();requestAnimationFrame(()=>view.classList.add('view-enter'));window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
-function render(){document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));const titles={home:'Seu espaço pessoal',capture:'Capturar uma ideia',books:'Sua biblioteca',ideas:'Todas as ideias',journal:'Seu diário',map:'Mapa de conceitos',search:'Busca inteligente',trash:'Lixeira'};$('#crumb').textContent=titles[tab]||'Seu espaço pessoal';let v=$('#view');
+function updateGlassLens(){const nav=$('#bottomNav'),active=nav?.querySelector('button.active'),lens=nav?.querySelector('.glass-lens');if(!nav||!active||!lens)return;const nr=nav.getBoundingClientRect(),ar=active.getBoundingClientRect();lens.style.width=ar.width+'px';lens.style.transform='translateX('+(ar.left-nr.left)+'px)';}
+function render(){document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));updateGlassLens();const titles={home:'Seu espaço pessoal',capture:'Capturar uma ideia',books:'Sua biblioteca',ideas:'Todas as ideias',journal:'Seu diário',map:'Mapa de conceitos',search:'Busca inteligente',trash:'Lixeira'};$('#crumb').textContent=titles[tab]||'Seu espaço pessoal';let v=$('#view');
 if(tab==='search'){v.innerHTML='<div class="hero-row"><div><div class="eyebrow">Pesquisa</div><h1>Encontre o que registrou</h1><p class="intro">Busque em livros, anotações, conceitos e diário. A pesquisa acontece neste dispositivo.</p></div></div><div class="search-wrap"><span class="search-symbol">⌕</span><input id="globalSearchInput" type="search" autocomplete="off" placeholder="Título, trecho, autor ou conceito" aria-label="Buscar em todo o Segundo Cérebro"></div><div class="global-search-controls"><label>Categoria<select id="globalSearchType"><option value="all">Tudo</option><option value="notes">Anotações</option><option value="books">Livros</option><option value="journals">Diário</option><option value="concepts">Conceitos</option></select></label><label>De<input id="globalSearchFrom" type="date" aria-label="Data inicial"></label><label>Até<input id="globalSearchTo" type="date" aria-label="Data final"></label></div><div class="meta" id="globalSearchCount" aria-live="polite">Digite para pesquisar em seu conteúdo.</div><div class="global-results" id="globalSearchResults"></div>'}
 if(tab==='home'){v.innerHTML='<div class="hero-row"><div><div class="eyebrow">Biblioteca pessoal</div><h1>Anotações que<br>se conectam</h1><p class="intro">Guarde ideias, trechos de livros e registros pessoais. Depois, encontre relações entre eles.</p></div><button class="primary" data-action="capture">＋ Nova anotação</button></div>'+stats()+'<div class="section-head"><h2>Escolha por onde começar</h2></div><div class="quick-grid"><button class="quick" data-action="capture"><b>Registrar uma ideia</b><small>Guarde um pensamento ou citação</small></button><button class="quick" data-action="books"><b>Adicionar um livro</b><small>Organize suas leituras</small></button></div><div class="section-head"><h2>Registros recentes</h2><button class="link-btn" data-action="ideas">Ver todas</button></div><section class="surface"><div class="note-list">'+(data.notes.filter(n=>!n.deletedAt).length?data.notes.filter(n=>!n.deletedAt).slice().reverse().slice(0,4).map(noteCard).join(''):empty('Sua biblioteca começa com uma ideia.','Salve sua primeira anotação para vê-la aqui.'))+'</div></section>'}
 if(tab==='capture'){v.innerHTML='<div class="hero-row"><div><div class="eyebrow">CAPTURA</div><h1>O que você quer guardar?</h1><p class="intro">Uma ideia, uma passagem de um livro ou algo que você não quer esquecer.</p></div></div><section class="surface"><form id="noteForm"><div class="form-grid"><label class="field"><span>Tipo de registro</span><select name="kind"><option value="reflection">Reflexão</option><option value="quote">Citação</option><option value="idea">Ideia</option><option value="summary">Resumo</option></select></label><label class="field"><span>Livro de origem</span><select name="bookId"><option value="">Reflexão pessoal / sem livro</option>'+data.books.map(b=>'<option value="'+esc(b.id)+'">'+esc(b.title)+'</option>').join('')+'</select></label></div><label class="field"><span>Sua anotação <small>· Markdown disponível</small></span><textarea name="content" data-md-source="note" required placeholder="Escreva livremente. Não precisa estar perfeito..."></textarea><button class="md-toggle" type="button" data-md-toggle="note">Pré-visualizar Markdown</button><div class="md-preview" data-md-preview="note" hidden></div></label><label class="field"><span>Conceitos <small style="font-weight:400">(separados por vírgula)</small></span><input name="concepts" placeholder="Identidade, coragem, autonomia"></label><label class="field"><span>Anexos <small>· PDF ou imagem, até 10 MB por arquivo</small></span><input name="attachments" type="file" accept="application/pdf,image/jpeg,image/png,image/webp" multiple><small class="attachment-help">Entre na sua conta para enviar arquivos privados.</small></label><div class="form-actions"><button class="primary">Salvar anotação</button><button type="button" class="quiet" data-action="home">Cancelar</button></div></form></section>'}
@@ -555,6 +658,27 @@ $('#authSwitch').addEventListener('click',()=>{authMode=authMode==='signin'?'sig
 $('#authSyncNow').addEventListener('click',async()=>{await syncCloud();if(!syncInProgress)closeAuth()});
 $('#syncButton').addEventListener('click',syncCloud);
 $('#authSignOut').addEventListener('click',async()=>{const {error}=await sb.auth.signOut();if(error){$('#authMessage').textContent=authError(error);return;}currentUser=null;$('#authButton').textContent='Entrar';$('#syncButton').style.display='none';syncLabel('Somente neste dispositivo','offline');closeAuth();notify('Você saiu da sua conta. Os dados locais permanecem neste aparelho.');});
+
+function updateGlassPointer(event){
+  if(event.pointerType==='touch')return;
+  const surface=event.target.closest?.('[data-glass]');
+  if(!surface)return;
+  const rect=surface.getBoundingClientRect();
+  if(!rect.width||!rect.height)return;
+  const x=Math.max(0,Math.min(100,((event.clientX-rect.left)/rect.width)*100));
+  const y=Math.max(0,Math.min(100,((event.clientY-rect.top)/rect.height)*100));
+  surface.style.setProperty('--glass-x',x+'%');
+  surface.style.setProperty('--glass-y',y+'%');
+}
+document.addEventListener('pointermove',updateGlassPointer,{passive:true});
+document.addEventListener('pointerout',event=>{
+  const surface=event.target.closest?.('[data-glass]');
+  if(!surface||surface.contains(event.relatedTarget))return;
+  surface.style.removeProperty('--glass-x');
+  surface.style.removeProperty('--glass-y');
+},{passive:true});
+window.addEventListener('resize',()=>requestAnimationFrame(updateGlassLens),{passive:true});
+
 initializeAuth();
 
 render();
