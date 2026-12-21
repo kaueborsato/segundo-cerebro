@@ -1,20 +1,26 @@
 # Segundo Cérebro
 
-Aplicativo pessoal de conhecimento, com foco local-first e política de custo obrigatório de R$ 0,00.
+Aplicativo pessoal de conhecimento, com política de custo obrigatório de R$ 0,00.
 
-## Arquitetura atual
-- Frontend PWA: React + TypeScript + Vite.
-- Persistência local: IndexedDB via Dexie.
-- Banco em nuvem: Supabase Free, região São Paulo.
-- Hospedagem: Cloudflare Pages Free.
-- IA: análise via ChatGPT por exportação/importação; nenhuma chamada paga de API.
+## Estado publicado
+- MVP web: https://segundo-cerebro-ed1.pages.dev
+- Frontend atual em `site/index.html`, com cadastro de livros, captura de notas, tags/conceitos, busca e backup JSON.
+- Persistência atual: armazenamento local do navegador.
+- Primeiro deployment Cloudflare Pages concluído com status `success`.
+
+## Arquitetura e integrações
+- GitHub: repositório privado e histórico do código.
+- Cloudflare Pages Free: hospedagem web.
+- Supabase Free (São Paulo): PostgreSQL preparado para sincronização futura.
+- ChatGPT: análise manual por exportação/importação JSON, sem API paga.
 
 ## Estrutura
-- `app/`: aplicação web.
-- `database/`: migrações SQL do Supabase.
-- `docs/`: arquitetura e operação.
+- `site/`: versão estática atualmente publicada.
+- `app/`: protótipo React + TypeScript + Vite para evolução.
+- `database/`: documentação do banco.
+- `docs/`: arquitetura e integrações.
 
-## Executar localmente
+## Executar protótipo React
 Requer Node.js 20.19+ ou 22.12+.
 
 ```bash
@@ -23,10 +29,11 @@ npm install
 npm run dev
 ```
 
-Build de produção: `npm run build`, saída em `app/dist`.
+## Persistência e privacidade
+O MVP publicado salva dados no navegador e permite exportar/importar backup JSON. Ainda não sincroniza entre dispositivos. O projeto Supabase está provisionado com oito tabelas e RLS habilitado; autenticação e sincronização do frontend são a próxima etapa.
 
-## Política de dados
-O armazenamento local continua funcional sem conexão. Exporte backups JSON regularmente. A sincronização Supabase será ativada apenas depois da implementação e teste de autenticação e fila de sincronização.
+## Publicação
+O projeto Cloudflare atual foi criado como Direct Upload. A tentativa de conectar o GitHub por Git Integration retornou erro interno da instalação Git do Cloudflare. Portanto, commits no GitHub não são publicados automaticamente neste momento.
 
-## Custos
-Não adicionar cartões, planos pagos, APIs pagas ou recursos que possam gerar cobrança. A infraestrutura deve permanecer nos planos gratuitos.
+## Política de custo
+Não adicionar cartão, upgrade, domínio pago, API paga ou serviço com cobrança. Manter todas as integrações em planos gratuitos e monitorar as cotas.
