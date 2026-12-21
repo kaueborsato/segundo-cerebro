@@ -371,6 +371,66 @@ input:focus,textarea:focus,select:focus{box-shadow:0 0 0 3px color-mix(in srgb,v
  .primary:active,.secondary:active,.icon-btn:active,.quiet:active,.md-toggle:active,.auth-close:active,.mobile-compose:active{transform:none}
 }
 
+
+/* Mobile form sizing: prevent native date controls and grid tracks from overflowing */
+.field, .field > input, .field > textarea, .field > select,
+.global-search-controls, .global-search-controls > label {
+  min-width:0;
+  max-width:100%;
+}
+.field > input, .field > textarea, .field > select,
+.global-search-controls input, .global-search-controls select {
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  box-sizing:border-box;
+}
+input[type="date"] {
+  display:block;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  box-sizing:border-box;
+}
+.global-search-controls {
+  grid-template-columns:repeat(3,minmax(0,1fr));
+}
+.global-search-controls label {
+  min-width:0;
+}
+@media(max-width:600px) {
+  .global-search-controls {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    column-gap:10px;
+    row-gap:12px;
+  }
+  .global-search-controls label:first-child {
+    grid-column:1/-1;
+  }
+  .global-search-controls label,
+  .global-search-controls input,
+  .global-search-controls select {
+    min-width:0;
+    width:100%;
+    max-width:100%;
+  }
+  #journalForm {
+    width:100%;
+    min-width:0;
+  }
+  #journalForm .field {
+    width:100%;
+    min-width:0;
+  }
+  #journalForm input[type="date"] {
+    -webkit-appearance:none;
+    appearance:none;
+    min-width:0;
+    width:100%;
+    max-width:100%;
+  }
+}
+
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
 </head>
 <body><div class="app">
